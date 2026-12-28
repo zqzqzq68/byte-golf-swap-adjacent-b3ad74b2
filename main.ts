@@ -10,14 +10,8 @@ if (inputName === undefined) {
   throw new Error("no input file found");
 }
 const text = readFileSync(join(inputDirectory, inputName), "utf8");
-const swappedLines = text.split("\n").map((line) => {
-  const characters = [...line];
-  for (let index = 0; index + 1 < characters.length; index += 2) {
-    const first = characters[index];
-    characters[index] = characters[index + 1];
-    characters[index + 1] = first;
-  }
-  return characters.join("");
-});
+const swappedLines = text
+  .split("\n")
+  .map((line) => line.replace(/(.)(.)/gsu, "$2$1"));
 const outputName = inputName.replace(/\.in$/, ".out");
 writeFileSync(join(outputDirectory, outputName), swappedLines.join("\n"));
